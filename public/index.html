@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4a90d9">
+  <meta name="description" content="Identify objects and find repair guides and spare parts">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Repair Finder">
+  
+  <title>Repair Finder</title>
+  
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <h1>🔧 Repair Finder</h1>
+      <button id="installBtn" class="install-btn hidden">Install</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Camera Section -->
+      <section id="cameraSection" class="section camera-section">
+        <div class="camera-container">
+          <video id="cameraPreview" autoplay playsinline></video>
+          <canvas id="captureCanvas" class="hidden"></canvas>
+          <div id="capturedPreview" class="captured-preview hidden">
+            <img id="capturedImage" alt="Captured">
+            <button id="retakeBtn" class="btn btn-secondary">Retake</button>
+          </div>
+        </div>
+        
+        <div class="camera-controls">
+          <button id="captureBtn" class="btn btn-primary capture-btn">
+            <span class="capture-icon"></span>
+            Capture
+          </button>
+          <label class="btn btn-secondary upload-btn">
+            <input type="file" id="fileInput" accept="image/*" capture="environment" hidden>
+            📁 Upload
+          </label>
+        </div>
+
+        <button id="identifyBtn" class="btn btn-accent identify-btn hidden">
+          🔍 Identify Object
+        </button>
+      </section>
+
+      <!-- Loading State -->
+      <section id="loadingSection" class="section loading-section hidden">
+        <div class="loader"></div>
+        <p id="loadingText">Analyzing image...</p>
+      </section>
+
+      <!-- Results Section -->
+      <section id="resultsSection" class="section results-section hidden">
+        <!-- Identification Results -->
+        <div id="identificationCard" class="card identification-card">
+          <h2>📋 Identified Device</h2>
+          <div id="identificationDetails"></div>
+        </div>
+
+        <!-- Search Tabs -->
+        <div class="tabs">
+          <button class="tab active" data-tab="guides">📖 Repair Guides</button>
+          <button class="tab" data-tab="parts">🛒 Spare Parts</button>
+        </div>
+
+        <!-- iFixit Guides -->
+        <div id="guidesTab" class="tab-content active">
+          <div id="guidesList" class="guides-list"></div>
+        </div>
+
+        <!-- eBay Parts -->
+        <div id="partsTab" class="tab-content">
+          <div id="partsList" class="parts-list"></div>
+        </div>
+
+        <!-- New Scan Button -->
+        <button id="newScanBtn" class="btn btn-primary new-scan-btn">
+          📷 New Scan
+        </button>
+      </section>
+
+      <!-- Guide Detail Modal -->
+      <div id="guideModal" class="modal hidden">
+        <div class="modal-content">
+          <button id="closeModal" class="close-btn">&times;</button>
+          <div id="guideDetail"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Offline Banner -->
+    <div id="offlineBanner" class="offline-banner hidden">
+      📡 You're offline. Some features may be limited.
+    </div>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

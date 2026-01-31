@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="32" fill="#4a90d9"/>
+  <g fill="white">
+    <!-- Wrench -->
+    <path d="M60 75c-8.3 0-15-6.7-15-15s6.7-15 15-15c2.5 0 4.9.6 7 1.8l-7 7 5.7 5.7 7-7c1.2 2.1 1.8 4.5 1.8 7 0 8.3-6.7 15-15 15zm0-40c-13.8 0-25 11.2-25 25s11.2 25 25 25c4.2 0 8.2-1 11.7-2.9l35.6 35.6c1.9 1.9 4.4 2.9 7.1 2.9s5.2-1 7.1-2.9c3.9-3.9 3.9-10.2 0-14.1l-35.6-35.6c1.9-3.5 2.9-7.5 2.9-11.7 0-13.8-11.2-25-25-25z"/>
+    <!-- Magnifying glass -->
+    <circle cx="125" cy="125" r="25" fill="none" stroke="white" stroke-width="8"/>
+    <line x1="143" y1="143" x2="165" y2="165" stroke="white" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>
